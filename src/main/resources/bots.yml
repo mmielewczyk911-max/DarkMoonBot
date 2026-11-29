@@ -1,0 +1,214 @@
+# =====================================================================
+# Baza botów DarkMoonBot - zapis i przykładowe boty lobby DarkMoon
+# =====================================================================
+
+bots:
+  DarkMoonSurvival:
+    display-name: "&b&lSurvival"
+    prefix: "&8[&bTryb&8] "
+    description: "&7Kliknij, aby dołączyć"
+    skin: "Notch"
+    enabled: true
+    name-visible: true
+    immovable: true
+    behavior: LOOK_AT_PLAYERS
+    look-at-players: true
+    look-range: 12.0
+    move-speed: 0.16
+    follow-distance: 3.0
+    random-radius: 4.0
+    animation: NONE
+    main-hand: RIGHT
+    pose: STANDING
+    patrol-mode: LOOP
+    hologram-enabled: true
+    hologram-y-offset: 2.40
+    hologram:
+      - "&8&m━━━━━━━━━━━━━━━━━━━━━━"
+      - "&b&lDARKMOON SURVIVAL"
+      - "&7Klasyczne przetrwanie, działki i ekonomia"
+      - "&aKliknij prawym, aby zagrać!"
+      - "&8&m━━━━━━━━━━━━━━━━━━━━━━"
+    location:
+      world: "world"
+      x: 10.5
+      y: 65.0
+      z: 0.5
+      yaw: 90.0
+      pitch: 0.0
+    equipment:
+      main-hand: "DIAMOND_SWORD"
+      chestplate: "DIAMOND_CHESTPLATE"
+    waypoints: []
+    actions:
+      - trigger: RIGHT_CLICK
+        type: TITLE
+        value: "&b&lSURVIVAL|&7Łączenie z serwerem..."
+      - trigger: RIGHT_CLICK
+        type: VELOCITY_SERVER
+        value: "survival"
+
+  DarkMoonSkyBlock:
+    display-name: "&d&lSkyBlock"
+    prefix: "&8[&5Tryb&8] "
+    description: "&7Twoja własna wyspa"
+    skin: "MHF_Chest"
+    enabled: true
+    name-visible: true
+    immovable: true
+    behavior: LOOK_AT_PLAYERS
+    look-at-players: true
+    look-range: 12.0
+    move-speed: 0.16
+    follow-distance: 3.0
+    random-radius: 4.0
+    animation: SWING_MAIN_HAND
+    main-hand: RIGHT
+    pose: STANDING
+    patrol-mode: LOOP
+    hologram-enabled: true
+    hologram-y-offset: 2.40
+    hologram:
+      - "&8&m━━━━━━━━━━━━━━━━━━━━━━"
+      - "&d&lDARKMOON SKYBLOCK"
+      - "&7Rozbuduj wyspę i wspinaj się w rankingu"
+      - "&bKliknij, aby wejść!"
+      - "&8&m━━━━━━━━━━━━━━━━━━━━━━"
+    location:
+      world: "world"
+      x: 10.5
+      y: 65.0
+      z: 4.5
+      yaw: 90.0
+      pitch: 0.0
+    equipment:
+      main-hand: "GRASS_BLOCK"
+    waypoints: []
+    actions:
+      - trigger: RIGHT_CLICK
+        type: ACTIONBAR
+        value: "&dPrzenoszenie na serwer SkyBlock..."
+      - trigger: RIGHT_CLICK
+        type: VELOCITY_SERVER
+        value: "skyblock"
+
+  DarkMoonPvP:
+    display-name: "&c&lArena PvP"
+    prefix: "&8[&cWalka&8] "
+    description: "&7Pojedynki 1v1 i ranking"
+    skin: "Technoblade"
+    enabled: true
+    name-visible: true
+    immovable: true
+    behavior: STATIC
+    look-at-players: true
+    look-range: 10.0
+    move-speed: 0.18
+    follow-distance: 3.0
+    random-radius: 4.0
+    animation: SWING_MAIN_HAND
+    main-hand: RIGHT
+    pose: STANDING
+    patrol-mode: LOOP
+    hologram-enabled: true
+    hologram-y-offset: 2.40
+    hologram:
+      - "&8&m━━━━━━━━━━━━━━━━━━━━━━"
+      - "&c&lDARKMOON PVP"
+      - "&7Zdobądź najwyższą rangę na arenie!"
+      - "&eKliknij, aby dołączyć!"
+      - "&8&m━━━━━━━━━━━━━━━━━━━━━━"
+    location:
+      world: "world"
+      x: 10.5
+      y: 65.0
+      z: -4.5
+      yaw: 90.0
+      pitch: 0.0
+    equipment:
+      main-hand: "NETHERITE_SWORD"
+      chestplate: "NETHERITE_CHESTPLATE"
+    waypoints: []
+    actions:
+      - trigger: RIGHT_CLICK
+        type: VELOCITY_SERVER
+        value: "pvp"
+
+  DarkMoonEvent:
+    display-name: "&e&lEventy"
+    prefix: "&8[&eEvent&8] "
+    description: "&7Nagrody specjalne"
+    skin: "Dinnerbone"
+    enabled: true
+    name-visible: true
+    immovable: true
+    behavior: RANDOM
+    look-at-players: true
+    look-range: 9.0
+    move-speed: 0.14
+    follow-distance: 3.0
+    random-radius: 3.5
+    animation: CROUCH_PULSE
+    main-hand: RIGHT
+    pose: STANDING
+    patrol-mode: LOOP
+    hologram-enabled: true
+    hologram-y-offset: 2.35
+    hologram:
+      - "&e&lDARKMOON EVENT"
+      - "&7Sprawdź nadchodzące wydarzenia!"
+    location:
+      world: "world"
+      x: 5.5
+      y: 65.0
+      z: 7.5
+      yaw: 180.0
+      pitch: 0.0
+    equipment:
+      main-hand: "FIREWORK_ROCKET"
+    waypoints: []
+    actions:
+      - trigger: RIGHT_CLICK
+        type: MESSAGE
+        value: "&8[&b&lDARKMOON&8] &eNajbliższy event rozpoczyna się codziennie o godzinie &f18:00&e!"
+
+  DarkMoonSklep:
+    display-name: "&a&lSklep Lobby"
+    prefix: "&8[&aSklep&8] "
+    description: "&7Rangi, klucze i dodatki"
+    skin: "Villager"
+    enabled: true
+    name-visible: true
+    immovable: true
+    behavior: LOOK_AT_PLAYERS
+    look-at-players: true
+    look-range: 10.0
+    move-speed: 0.16
+    follow-distance: 3.0
+    random-radius: 4.0
+    animation: NONE
+    main-hand: RIGHT
+    pose: STANDING
+    patrol-mode: LOOP
+    hologram-enabled: true
+    hologram-y-offset: 2.35
+    hologram:
+      - "&a&lDARKMOON SKLEP"
+      - "&7Otwórz menu zakupów &8(PPM)"
+    location:
+      world: "world"
+      x: 5.5
+      y: 65.0
+      z: -7.5
+      yaw: 0.0
+      pitch: 0.0
+    equipment:
+      main-hand: "EMERALD"
+    waypoints: []
+    actions:
+      - trigger: RIGHT_CLICK
+        type: OPEN_GUI
+        value: "sklep"
+      - trigger: RIGHT_CLICK
+        type: MESSAGE
+        value: "&8[&b&lDARKMOON&8] &aOtwieranie menu sklepu..."

@@ -1,0 +1,152 @@
+# =====================================================================
+# Konfiguracja główna pluginu DarkMoonBot (Paper 26.3)
+# =====================================================================
+
+plugin:
+  # Globalne włączenie lub wyłączenie systemu botów
+  enabled: true
+  # Prefix wyświetlany przed komunikatami pluginu
+  prefix: "&8[&b&lDARKMOON&8] &7"
+  # Tryb debugowania (szczegółowe logi w konsoli)
+  debug: false
+  # Maksymalna liczba botów możliwych do utworzenia na serwerze
+  max-bots: 64
+
+defaults:
+  # Domyślny tryb zachowania nowo utworzonego bota
+  # Dostępne: STATIC, LOOK_AT_PLAYERS, WALK, PATROL, FOLLOW, RANDOM
+  behavior: LOOK_AT_PLAYERS
+  # Domyślny zasięg obserwacji graczy (w kratkach)
+  look-range: 10.0
+  # Domyślna prędkość poruszania się bota (kratki/tick)
+  move-speed: 0.16
+  # Domyślna odległość podążania w trybie FOLLOW
+  follow-distance: 3.0
+  # Domyślny promień losowego poruszania w trybie RANDOM
+  random-radius: 5.0
+  # Domyślna animacja bezczynności: NONE, SWING_MAIN_HAND, SWING_OFF_HAND, CROUCH_PULSE
+  animation: NONE
+  # Czy nowo tworzone boty mają obserwować graczy
+  look-at-players: true
+  # Czy nazwa nad głową ma być widoczna domyślnie
+  name-visible: true
+  # Domyślny podpis pod nickiem (puste = ukryty napis NPC)
+  description: ""
+
+holograms:
+  # Globalne włączenie hologramów nad botami
+  enabled: true
+  # Domyślna wysokość hologramu względem stóp bota
+  default-y-offset: 2.35
+  # Interwał odświeżania zmiennych PlaceholderAPI w hologramach (w tickach, 0 = wyłączone)
+  placeholder-refresh-ticks: 40
+  # Przezroczyste lub ciemne tło hologramu (ARGB hex lub STANDARD)
+  background-argb: "160,12,14,22"
+
+skins:
+  # Automatyczne pobieranie skinów z Mojang / Ashcon API w tle (async)
+  auto-fetch: true
+  # Czas przechowywania pobranego skina w pamięci (minuty)
+  cache-minutes: 180
+  # Timeout połączenia HTTP podczas pobierania skina (ms)
+  http-timeout-ms: 4000
+  # Domyślny skin przypisywany gdy pobranie nie powiedzie się lub nie podano skina
+  default-skin: "Steve"
+
+gui:
+  # Włączenie lub wyłączenie GUI administracyjnego (/dmb gui)
+  enabled: true
+  # Tytuł głównego menu
+  main-title: "&8[&bDarkMoon&5Bot&8] &fPanel Zarządzania"
+  # Czas na wpisanie tekstu na czacie podczas edycji w GUI (w sekundach)
+  chat-input-timeout-seconds: 45
+
+interactions:
+  # Globalne włączenie interakcji z botami
+  enabled: true
+  # Minimalny odstęp między kliknięciami tego samego gracza (ms) - ochrona przed spamem
+  cooldown-ms: 500
+  # Blokowanie niebezpiecznych komend konsoli (ochrona bezpieczeństwa)
+  blocked-console-commands:
+    - "op"
+    - "deop"
+    - "stop"
+    - "restart"
+    - "reload"
+    - "rl"
+    - "lp"
+    - "luckperms"
+    - "pex"
+    - "execute"
+    - "minecraft:op"
+    - "minecraft:stop"
+
+optimization:
+  # Interwał aktualizacji logiki ruchu i obserwacji (w tickach: 2 = 10 razy/s)
+  update-interval-ticks: 2
+  # Interwał wykonywania animacji (w tickach: 20 = 1 raz/s)
+  animation-interval-ticks: 20
+  # Maksymalny dystans aktywacji bota od najbliższego gracza (w kratkach)
+  activation-range: 36.0
+  # Wyłącz wszystkie dynamiczne tryby ruchu (WALK, PATROL, FOLLOW, RANDOM)
+  disable-dynamic-behaviors: false
+  # Automatyczne ukrywanie (despawn) botów w światach bez żadnych graczy
+  auto-despawn-empty-worlds: true
+  # Opóźnienie spawnowania botów po starcie serwera (w tickach)
+  startup-spawn-delay-ticks: 20
+  # Światy, w których boty są całkowicie wyłączone
+  disabled-worlds:
+    - "world_the_end_disabled_example"
+
+spawns:
+  # Czy boty mają automatycznie pojawiać się przy starcie serwera
+  auto-spawn-on-enable: true
+  # Czy wymuszać bezpieczne ładowanie chunka przed spawnem bota
+  load-chunk-on-spawn: false
+
+storage:
+  # Interwał automatycznego zapisu zmienionych danych botów (w sekundach)
+  auto-save-interval-seconds: 120
+  # Twórz kopię zapasową bots.yml przy starcie pluginu
+  backup-on-startup: true
+
+permissions:
+  admin: "dmb.admin"
+  create: "dmb.create"
+  remove: "dmb.remove"
+  edit: "dmb.edit"
+  reload: "dmb.reload"
+  use: "dmb.use"
+
+messages:
+  no-permission: "&cNie masz uprawnień do użycia tej funkcji."
+  only-players: "&cTa komenda może zostać użyta wyłącznie przez gracza."
+  bot-created: "&bBot &f{bot} &bzostał utworzony."
+  bot-removed: "&7Bot &f{bot} &7został usunięty."
+  bot-not-found: "&cNie znaleziono bota o nazwie &f{bot}&c."
+  bot-already-exists: "&cBot o nazwie &f{bot} &cjuż istnieje."
+  bot-limit-reached: "&cOsiągnięto maksymalny limit botów (&f{limit}&c)."
+  bot-spawned: "&bBot &f{bot} &bzostał zespawnowany."
+  bot-despawned: "&7Bot &f{bot} &7został odspawnowany."
+  bot-teleported: "&bPrzeteleportowano do bota &f{bot}&b."
+  bot-skin-updating: "&7Pobieranie skina &b{skin} &7dla bota &f{bot}&7..."
+  bot-skin-updated: "&bZmieniono skin bota &f{bot} &bna &f{skin}&b."
+  bot-skin-failed: "&cNie udało się pobrać skina &f{skin}&c. Sprawdź nazwę gracza."
+  bot-behavior-updated: "&bZmieniono tryb bota &f{bot} &bna &f{behavior}&b."
+  bot-look-updated: "&bObserwacja graczy dla bota &f{bot}&b: &f{state}&b."
+  bot-name-updated: "&bZmieniono wyświetlaną nazwę bota &f{bot} &bna &f{name}&b."
+  bot-patrol-started: "&bBot &f{bot} &brozpoczął patrol trasy."
+  bot-stopped: "&7Bot &f{bot} &7został zatrzymany w trybie STATIC."
+  bot-waypoint-added: "&bDodano punkt trasy (&f#{index}&b) dla bota &f{bot}&b."
+  bot-waypoint-cleared: "&7Wyczyszczono punkty trasy bota &f{bot}&7."
+  bot-hologram-updated: "&bZaktualizowano hologram bota &f{bot}&b."
+  bot-action-added: "&bDodano nową akcję interakcji dla bota &f{bot}&b."
+  reloaded: "&bKonfiguracja została przeładowana."
+  invalid-behavior: "&cNieprawidłowy tryb zachowania. Dostępne: &fSTATIC, LOOK_AT_PLAYERS, WALK, PATROL, FOLLOW, RANDOM"
+  invalid-boolean: "&cPodaj wartość &ftrue &club &ffalse&c."
+  invalid-name: "&cNieprawidłowa nazwa bota. Użyj 2-16 znaków (litery, cyfry, _)."
+  world-disabled: "&cBoty są wyłączone w tym świecie."
+  gui-disabled: "&cGUI administracyjne jest wyłączone w konfiguracji."
+  chat-prompt-cancelled: "&7Anulowano wprowadzanie danych."
+  chat-prompt-timeout: "&cUpłynął czas na wpisanie wartości."
+  action-blocked-command: "&cZablokowano próbę wykonania niebezpiecznej komendy konsoli: &f{command}"

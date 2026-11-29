@@ -1,0 +1,46 @@
+name: DarkMoonBot
+version: '${project.version}'
+main: pl.darkmoon.bot.DarkMoonBotPlugin
+api-version: '26.3'
+authors: [DarkMoon]
+description: Zaawansowany system realistycznych botów NPC dla serwera DarkMoon (Paper 26.3).
+website: https://darkmoon.pl
+softdepend:
+  - LuckPerms
+  - PlaceholderAPI
+  - DeluxeMenus
+  - Essentials
+
+commands:
+  darkmoonbot:
+    description: Główna komenda zarządzania botami DarkMoonBot.
+    aliases:
+      - dmb
+    usage: /dmb <podkomenda>
+    permission: dmb.use
+
+permissions:
+  dmb.admin:
+    description: Pełne uprawnienia administracyjne do pluginu DarkMoonBot.
+    default: op
+    children:
+      dmb.create: true
+      dmb.remove: true
+      dmb.edit: true
+      dmb.reload: true
+      dmb.use: true
+  dmb.create:
+    description: Pozwala tworzyć nowe boty NPC.
+    default: op
+  dmb.remove:
+    description: Pozwala usuwać istniejące boty NPC.
+    default: op
+  dmb.edit:
+    description: Pozwala edytować ustawienia, skiny, waypointy i akcje botów oraz otwierać GUI.
+    default: op
+  dmb.reload:
+    description: Pozwala przeładować konfigurację pluginu DarkMoonBot.
+    default: op
+  dmb.use:
+    description: Pozwala korzystać z podstawowych komend podglądu i listy botów.
+    default: true
